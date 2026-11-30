@@ -1,0 +1,118 @@
+create database praveen;
+use praveen;
+create table info(id int, name varchar(25), fees int);
+insert into info values(05, "praveen",5000),
+(2, "logesh",100);
+select*from info;
+Delete from info where id=5 limit 3;
+set sql_safe_updates =0;
+update info set name ="java" where id=02;
+select name from info;
+select id from info;
+select * from info where name ="praveen";
+alter table info drop column id;
+alter table info add column id int;
+insert into info values("python",5),("c++",2);
+update info set id = 5 where name="praveen";
+update info set id =2 where name = "java";
+select*from info;
+delete from info where id=5 limit 1;
+drop table employe;
+create database emp;
+use emp;
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    age INT,
+    gender VARCHAR(10),
+    department VARCHAR(30),
+    salary DECIMAL(10,2),
+    city VARCHAR(30),
+    joining_date DATE,
+    manager_id INT
+);
+INSERT INTO employees VALUES
+ (1,'Arun',25,'Male','IT',30000,'Chennai','2022-01-15',NULL),
+(2,'Priya',28,'Female','HR',35000,'Coimbatore','2021-05-20',1),
+(3,'Kumar',30,'Male','IT',45000,'Chennai','2020-03-10',1),
+(4,'Divya',24,'Female','Sales',25000,'Madurai','2023-07-12',2),
+(5,'Ravi',32,'Male','Finance',50000,'Coimbatore','2019-11-25',2),
+(6,'Sneha',27,'Female','IT',40000,'Chennai','2022-09-18',3),
+(7,'Ajay',29,'Male','HR',32000,'Madurai','2021-12-05',2),
+(8,'Meena',26,'Female','Sales',28000,'Chennai','2023-02-14',4),
+(9,'Vijay',35,'Male','Finance',60000,'Coimbatore','2018-06-30',5),
+(10,'Anu',23,'Female','IT',22000,'Madurai','2024-01-10',3);
+
+
+-- part 1-- 
+-- students table-- 
+use emp;
+create table student(id int, name varchar(25),age int ,city varchar(20));
+alter table student add column email varchar(25);
+alter table student modify column name varchar(100);
+rename table student to studentt;
+create table dep( name varchar(20), salary int );
+insert into dep values("HR",20000),("IT",12000);
+truncate table dep;
+select * from dep;
+drop table dep;
+-- 
+
+select * from employees;
+-- part2  
+insert into employees value(11,'Karthik',35,'male','IT',52000,'salem','2024-01-10',6);
+set sql_safe_updates=0;
+update employees set salary= salary+5000 where emp_id = 1; 
+update employees set  city="salem" where emp_id=2;
+update employees set salary= salary+2000 where emp_id;
+delete from employees where emp_id=10;
+delete from employees where department="sales";
+
+-- part 3-- 
+	
+    select * from employees;
+    select emp_name,salary from employees;
+    select * from employees where salary >=30000;
+    select * from employees where department="IT";
+    select * from employees order by salary;
+    select * from employees order by salary desc;
+    select * from employees where emp_name like "A%";
+    select * from employees where salary>=25000 and salary<=45000;
+	SELECT DISTINCT city FROM employees;
+    select * from employees where city in ('Chennai', 'Coimbatore');
+    
+    
+    -- part 4:
+    select * from employees;
+    select * from employees where age>=25 and salary>=30000;
+    select * from employees where department in ("it","hr");
+    select * from employees where department!="finance";
+    select * from employees where emp_name like "%a";
+    select * from employees where salary not between 25000 and 40000;
+    select * from employees where city in ("chennai", "Madurai" , "Coimbatore");
+    
+    
+    -- part 5:
+    
+    select now();
+    select date(now());
+    select extract(year from joining_date) from employees;
+    select extract(month from joining_date) from employees;
+    select datediff(curdate(),joining_date) from employees as date;
+    select * from employees where year(joining_date) = 2022;
+    select emp_name, joining_date, last_day(joining_date) as last_day_of_month from employees;
+    select emp_name,joining_date, date_add(joining_date, interval 6 month) as updated_date from employees;
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
