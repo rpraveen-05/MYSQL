@@ -1,0 +1,9 @@
+select dept_id,student_name from student;
+select dept_name from Department;
+select student_name,dept_name from  Department right join student on Department.dept_id=student.dept_id;
+select student_name,location from student left join Department on student.dept_id=Department.dept_id;
+select dept_id,dept_name from student cross join Department on student.dept_id;
+select age=21 from student;
+select age,student_name from student;
+select * from student order by student_name;
+select * from student inner join Department;
