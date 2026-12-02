@@ -1,0 +1,13 @@
+-- task
+    
+    select upper(name) from employee;
+    select lower(name) from employee;
+    select char_length(name) from employee;
+    select character_length(name)>=10 from employee;
+    select left(name,3) from employee;
+    select right(name,3) from employee;
+    select concat(name," ",city) from employee;
+    select* from employee;
+    Update employee set name = replace(name," ","_");
+    update employee set name = trim(name);
+    select locate("@",email) from employee;
